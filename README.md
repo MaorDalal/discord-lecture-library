@@ -9,6 +9,10 @@ structural work (categories, forums, posts); the videos are sent from your own
 Discord client, because a bot is capped at the server's boost tier (20 MB
 unboosted) while a Nitro account can send 500 MB.
 
+<img src="docs/panel.webp" width="100%" alt="The panel: 118 videos found, 76 already on the server, buttons for the three steps, and four course folders matched to their forums.">
+
+<p align="center"><sub>The panel with demo data: made-up courses, no real server.</sub></p>
+
 ```
 Start Panel.bat          →  opens http://127.0.0.1:7333
 ```
@@ -29,6 +33,8 @@ parsed from the filenames, so posts come out titled and tagged in order.
 ## Uploading without babysitting it
 
 Step 4 has two modes.
+
+<img src="docs/upload.webp" width="100%" alt="The upload step: 76 of 118 done, the next recording ready to send, and the controls of the automatic mode.">
 
 **Continuous mode** — you press Ctrl+V and Enter; the panel detects the Enter and
 immediately opens the next post with the next file already on the clipboard.
