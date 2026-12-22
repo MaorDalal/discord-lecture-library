@@ -282,7 +282,7 @@ function render(s){
   $('#tiles').innerHTML = tiles.map(([l,n]) =>
     `<div class="tile"><div class="n">${n}</div><div class="l">${l}</div></div>`).join('');
 
-  $('#totals').textContent = `${s.total_files} files &middot; ${fmt(s.total_bytes)}`;
+  $('#totals').textContent = `${s.total_files} files · ${fmt(s.total_bytes)}`;
 
   // guild select
   if(s.server && s.server.guild_id){
@@ -491,7 +491,7 @@ function renderQueue(){
   const it = q[qi];
   const totalDone = (S.counts.done||0) + (S.counts.already||0);
   const grand = S.total_files;
-  $('#qCount').textContent = `${q.length} left &middot; ${totalDone}/${grand} done`;
+  $('#qCount').textContent = `${q.length} left · ${totalDone}/${grand} done`;
   $('#qBar').style.width = grand ? (100*totalDone/grand)+'%' : '0%';
   $('#qNow').innerHTML =
     `<div style="font-size:16px;font-weight:700;margin-bottom:3px">${it.title}</div>
@@ -589,8 +589,8 @@ async function autoPoll(){
   try { r = await api('/api/auto/status', {}); } catch(e){ return; }
   $('#autoStat').textContent = r.running
       ? ('sent ' + r.sent + '/' + r.target
-         + ' &middot; confirmed ' + r.confirmed
-         + ' &middot; in flight ' + r.inflight)
+         + ' · confirmed ' + r.confirmed
+         + ' · in flight ' + r.inflight)
       : '';
   let line = '';
   if(r.current) line += '<b>' + r.current + '</b> - sending...';
