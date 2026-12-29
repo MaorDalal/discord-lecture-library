@@ -1,5 +1,7 @@
 # Discord Library Panel
 
+[![Tests](https://github.com/MaorDalal/discord-lecture-library/actions/workflows/tests.yml/badge.svg)](https://github.com/MaorDalal/discord-lecture-library/actions/workflows/tests.yml)
+
 A local control panel that publishes a folder of lecture recordings into a
 Discord server as forum posts — one forum per course, one post per lecture,
 the video attached to the post.
@@ -94,3 +96,4 @@ that way.**
 | `optimizer.py` | ffmpeg two-pass shrink with a completeness check |
 | `keywatch.py` | fires when *you* press Enter inside Discord |
 | `autosend.py` | types Ctrl+V / Enter into Discord for the automatic mode |
+| `tests/` | the parser and the upload plan, checked without Discord: `python -m unittest discover -s tests` |
