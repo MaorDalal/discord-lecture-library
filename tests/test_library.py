@@ -50,6 +50,8 @@ class Detect(unittest.TestCase):
         "lecture 12 - Trees.mp4": ("lecture", 12, None, "Trees"),
         "Tutorial 4 part b.mp4": ("tutorial", 4, 2, None),
         "Lecture 3 part 2.mp4": ("lecture", 3, 2, None),
+        "Lecture 3 Part B.mp4": ("lecture", 3, 2, None),
+        "LECTURE 3 PART B.mp4": ("lecture", 3, 2, None),
         "3 Lecture.mp4": ("lecture", 3, None, None),
         "web 3 2.mp4": ("lecture", 3, 2, None),
         "Lecture - 2 pointers.mp4": ("lecture", None, None, "2 pointers"),
@@ -87,6 +89,8 @@ class RoundTrip(unittest.TestCase):
         "Lecture 3 part a.mp4",
         "Lecture 3 part b.mp4",
         "Tutorial 4 part b - Joins.mp4",
+        "Tutorial 5 Part A.mp4",
+        "Tutorial 5 Part B.mp4",
         "Review.mp4",
         "Exam solutions.mp4",
     ]
@@ -128,6 +132,12 @@ class Plan(unittest.TestCase):
             self.waiting(["Lecture 3 part a.mp4", "Lecture 3 part b.mp4"],
                          ["Lecture 3 part a.mp4"]),
             ["Lecture 3 part b.mp4"])
+
+    def test_second_part_in_capitals(self):
+        self.assertEqual(
+            self.waiting(["Lecture 3 Part A.mp4", "Lecture 3 Part B.mp4"],
+                         ["Lecture 3 Part A.mp4"]),
+            ["Lecture 3 Part B.mp4"])
 
 
 if __name__ == "__main__":
