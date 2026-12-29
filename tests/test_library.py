@@ -78,6 +78,13 @@ class Scan(unittest.TestCase):
                           "Lecture 2 part b.mp4", "Lecture 10.mp4",
                           "Tutorial 1.mp4"])
 
+    def test_order_without_number(self):
+        rows = scan(["Marathon.mp4", "Marathon 1.mp4", "Marathon part b.mp4",
+                     "Marathon part a.mp4"])
+        self.assertEqual([r["file"] for r in rows],
+                         ["Marathon part a.mp4", "Marathon part b.mp4",
+                          "Marathon 1.mp4", "Marathon.mp4"])
+
     def test_only_videos(self):
         rows = scan(["Lecture 1.mp4", "Lecture 2.MP4", "Lecture 1.pdf"])
         self.assertEqual([r["file"] for r in rows],
@@ -88,6 +95,7 @@ class RoundTrip(unittest.TestCase):
     """The title of a post is read back as the lecture it was written for."""
 
     NAMES = [
+        "Lecture 0 - Introduction.mp4",
         "Lecture 7.mp4",
         "Lecture 12 - Trees.mp4",
         "Lecture 3 part a.mp4",
@@ -96,6 +104,7 @@ class RoundTrip(unittest.TestCase):
         "Tutorial 5 Part A.mp4",
         "Tutorial 5 Part B.mp4",
         "Review.mp4",
+        "Marathon part a.mp4",
         "Exam solutions.mp4",
     ]
 
@@ -125,6 +134,12 @@ class Plan(unittest.TestCase):
                     mock.patch.object(panel, "server_info", {"forums": [forum]}):
                 plan = panel.build_plan()
         return [p["file"] for p in plan.values() if p["status"] != "already"]
+
+    def test_lecture_zero_is_recognised(self):
+        self.assertEqual(
+            self.waiting(["Lecture 0 - Introduction.mp4"],
+                         ["Lecture 0 - Introduction.mp4"]),
+            [])
 
     def test_next_lecture(self):
         self.assertEqual(

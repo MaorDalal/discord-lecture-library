@@ -94,8 +94,6 @@ def detect(name):
         if mw:
             ttype, rank, num, part = "lecture", 1, int(mw.group(1)), int(mw.group(2))
 
-    if num is None and part is not None:
-        num = 0
     return ttype, rank, num, part, topic
 
 
@@ -103,7 +101,7 @@ def thread_title(row):
     """Clean, sortable forum-post title."""
     bits = [TYPE_EMOJI.get(row["type"], TYPE_EMOJI["other"]),
             TYPE_LABEL.get(row["type"], "")]
-    if row["num"]:
+    if row["num"] is not None:
         bits.append(str(row["num"]))
     if row["part"]:
         # keep the library's own convention - lettered parts, not "part 1"
@@ -115,8 +113,12 @@ def thread_title(row):
 
 
 def sort_key(r):
+    num = r["num"]
+    if num is None:
+        # parts of an unnumbered recording come first, the rest last
+        num = 9999 if r["part"] is None else 0
     return (r["rank"],
-            r["num"] if r["num"] is not None else 9999,
+            num,
             r["part"] if r["part"] is not None else 0,
             r["file"])
 
