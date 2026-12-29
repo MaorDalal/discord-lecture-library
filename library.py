@@ -34,6 +34,8 @@ _P = _load_patterns()
 PART_PREFIX = _P["part_prefix"]
 PART_LETTERS = _P["part_letters"]                       # letter -> number
 PART_LABEL = {v: k for k, v in PART_LETTERS.items()}    # number -> letter
+# The search for a part ignores case, so the lookup has to as well.
+_LETTER_TO_PART = {k.lower(): v for k, v in PART_LETTERS.items()}
 
 # (match, key, rank) in declaration order - first hit wins, so if two entries
 # share a key (two spellings of the same word) put both in the list.
@@ -77,7 +79,7 @@ def detect(name):
     part = None
     mp = _PART_LETTER_RE.search(base)
     if mp:
-        part = PART_LETTERS.get(mp.group(1))
+        part = _LETTER_TO_PART.get(mp.group(1).lower())
     else:
         mp = _PART_NUMBER_RE.search(base)
         if mp:
