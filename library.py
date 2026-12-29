@@ -46,6 +46,10 @@ TYPE_EMOJI = {t["key"]: t["emoji"] for t in _P["types"]}
 TYPE_LABEL["other"] = _P["other"]["label"]
 TYPE_EMOJI["other"] = _P["other"]["emoji"]
 
+# The number after the type: "lecture 7", "lecture_7", "lecture-7", "lecture #7".
+# A dash between spaces starts the topic instead: "lecture - 2 pointers".
+_NUMBER_AFTER = r"(?:[_-]|\s*#?\s*)(\d+)"
+
 # "part b" - one of the configured letters, not glued to another
 # word character. The numeric form ("part 2") is the fallback.
 _letters = "|".join(sorted((re.escape(k) for k in PART_LETTERS), key=len, reverse=True))
@@ -59,7 +63,7 @@ def detect(name):
 
     ttype, rank, num, kw_end = "other", 9, None, 0
     for kw, canon, r in TYPES:
-        m = re.search(re.escape(kw) + r"\s*(\d+)", base, re.I)
+        m = re.search(re.escape(kw) + _NUMBER_AFTER, base, re.I)
         if m:
             ttype, rank, num, kw_end = canon, r, int(m.group(1)), m.end()
             break
