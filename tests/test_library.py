@@ -53,6 +53,10 @@ class Detect(unittest.TestCase):
         "Lecture 3 Part B.mp4": ("lecture", 3, 2, None),
         "LECTURE 3 PART B.mp4": ("lecture", 3, 2, None),
         "3 Lecture.mp4": ("lecture", 3, None, None),
+        "Lecture_7.mp4": ("lecture", 7, None, None),
+        "Lecture-7.mp4": ("lecture", 7, None, None),
+        "Lecture #7.mp4": ("lecture", 7, None, None),
+        "Lecture_7 - Trees.mp4": ("lecture", 7, None, "Trees"),
         "web 3 2.mp4": ("lecture", 3, 2, None),
         "Lecture - 2 pointers.mp4": ("lecture", None, None, "2 pointers"),
         "Marathon.mp4": ("marathon", None, None, None),
@@ -126,6 +130,11 @@ class Plan(unittest.TestCase):
         self.assertEqual(
             self.waiting(["Lecture 1.mp4", "Lecture 2.mp4"], ["Lecture 1.mp4"]),
             ["Lecture 2.mp4"])
+
+    def test_next_lecture_with_underscore(self):
+        self.assertEqual(
+            self.waiting(["Lecture_1.mp4", "Lecture_2.mp4"], ["Lecture_1.mp4"]),
+            ["Lecture_2.mp4"])
 
     def test_second_part(self):
         self.assertEqual(
